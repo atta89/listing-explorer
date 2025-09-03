@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "buscar"
+  },
+  "web": {
+    "prefork": false,
+    "port": 8000
+  },
+  "mongodb": {
+    "uri": "mongodb://mongo:27017/",
+    "database": "listing_explorer"
+  },
+  "redis": {
+    "uri": "redis:6379",
+    "db": 0
+  }
+}

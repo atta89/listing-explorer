@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  seeder:
+    build: ./seeder
+    container_name: seeder
+    depends_on:
+      - mongo
+
+  backend:
+    build: ./backend
+    container_name: buscar
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/config.json:/root/config.json:ro
+    depends_on:
+      - mongo
+      - redis
+
+  frontend:
+    build: ./frontend
+    container_name: vistar
+    depends_on:
+      - backend
+    environment:
+      API_URL: http://backend:8000/api
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      NEXT_PUBLIC_MAPBOX_API_KEY: pk.eyJ1IjoiYXR0YTg5IiwiYSI6ImNtZWxweHl1YTBrMHkybHB6ZzRhd2VxYmMifQ.PAAmWp7L0U5wA3i3w08rzA
+    ports:
+      - "3000:3000"
+
+  mongo:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7.2
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  mongo_data:
+  redis-data:

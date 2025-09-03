@@ -1,0 +1,40 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+
+# Logs
+logs
+*.log
+*.log.*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# dotenv environment variables
+.env
+.env.*       # e.g. .env.development, .env.production, etc.
+
+# Build output
+dist/
+build/
+.cache/
+.next/        # if using Next.js in same repo
+out/
+
+# Coverage testing
+coverage/
+.nyc_output/
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# Optional: ignore package-lock if using yarn/pnpm
+# package-lock.json
